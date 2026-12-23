@@ -2,131 +2,162 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <title>MELIODAS MD · Connexion</title>
 <style>
   :root {
-    --cy: #00f0ff; --mg: #ff2a6d; --rd: #ff3b4f; --yl: #ffd166;
-    --ok: #3dffb0; --off: #ff9f43; --gris: #7a7a8c;
-    --bg: #07070c; --pan: rgba(16,12,24,.78); --bd: rgba(255,255,255,.09);
-    --tx: #f4f4f8; --tx2: #a9a9b8;
+    --rouge: #ff3b4f;
+    --blanc: #ffffff;
+    --texte2: #e9e9f0;
+    --vert: #6ff5b0;
+    --orange: #ffb347;
+    --verre: rgba(255,255,255,.10);
+    --bord: rgba(255,255,255,.22);
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; min-height: 100vh; color: var(--tx); background: var(--bg);
-    font: 15px/1.45 'Segoe UI', Roboto, system-ui, sans-serif;
-    background-image:
-      radial-gradient(circle at 15% -5%, rgba(255,42,109,.25), transparent 40%),
-      radial-gradient(circle at 90% 10%, rgba(0,240,255,.18), transparent 35%),
-      linear-gradient(rgba(0,240,255,.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(0,240,255,.05) 1px, transparent 1px);
-    background-size: auto, auto, 32px 32px, 32px 32px;
-    padding: 18px 14px 40px;
+    margin: 0;
+    color: var(--blanc);
+    font: 15px/1.5 'Segoe UI', Roboto, system-ui, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(180deg, rgba(20,0,4,.45), rgba(0,0,0,.82)), url('noel/noel.jpg') center top / cover no-repeat;
+    padding: 16px 12px 40px;
+    -webkit-font-smoothing: antialiased;
   }
-  main { max-width: 480px; margin: 0 auto; display: grid; gap: 12px; }
+  main { max-width: 460px; margin: 0 auto; display: grid; gap: 12px; }
   .carte {
-    background: var(--pan); border: 1px solid var(--bd); border-radius: 16px;
-    padding: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    box-shadow: 0 0 0 1px rgba(0,240,255,.05), 0 10px 30px rgba(0,0,0,.5);
+    background: var(--verre);
+    border: 1px solid var(--bord);
+    border-radius: 18px;
+    padding: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 8px 24px rgba(0,0,0,.35);
   }
-  .titre {
-    text-align: center; font-size: 1.35rem; font-weight: 900; font-style: italic;
-    letter-spacing: 3px; padding: 6px 0;
-    background: linear-gradient(90deg, var(--cy), var(--mg));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 10px rgba(255,42,109,.35));
-  }
-  .sous-titre { text-align: center; font-size: .72rem; letter-spacing: 4px; color: var(--tx2); margin-top: -4px; }
-
+  .entete { text-align: center; padding: 18px 14px; }
+  .marque { font-size: 1.35rem; font-weight: 800; letter-spacing: 2px; text-shadow: 0 2px 10px rgba(255,59,79,.6); }
+  .noel { color: var(--rouge); font-style: italic; font-weight: 800; margin-top: 4px; text-shadow: 0 0 8px rgba(255,255,255,.4); }
+  .sous { font-size: .72rem; letter-spacing: 3px; color: var(--texte2); margin-top: 6px; text-transform: uppercase; }
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-  .stat { padding: 10px 4px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--bd); }
-  .stat .v { font-size: 1.25rem; font-weight: 800; color: var(--cy); text-shadow: 0 0 8px rgba(0,240,255,.5); }
-  .stat .l { font-size: .68rem; color: var(--tx2); letter-spacing: .5px; text-transform: uppercase; }
-  .stat.reco .v { color: var(--mg); text-shadow: 0 0 8px rgba(255,42,109,.5); font-size: .95rem; }
-
-  h2 { margin: 0 0 8px; font-size: .9rem; letter-spacing: 2px; text-transform: uppercase; color: var(--tx2); display: flex; align-items: center; gap: 6px; }
-
-  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 8px; }
+  .stat { padding: 10px 4px; border-radius: 14px; background: rgba(0,0,0,.28); border: 1px solid var(--bord); }
+  .stat .v { font-size: 1.3rem; font-weight: 800; }
+  .stat .l { font-size: .64rem; letter-spacing: 1px; color: var(--texte2); text-transform: uppercase; }
+  .stat.reco .v { color: var(--rouge); font-size: .95rem; margin-top: 4px; }
+  h2 { margin: 0 0 8px; font-size: .9rem; letter-spacing: 2px; text-transform: uppercase; }
+  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .srv {
-    position: relative; padding: 10px; border-radius: 12px; background: rgba(0,0,0,.4);
-    border: 1px solid var(--bd); overflow: hidden;
+    padding: 10px;
+    border-radius: 14px;
+    background: rgba(0,0,0,.3);
+    border: 1px solid var(--bord);
+    transition: border-color .3s, box-shadow .3s;
   }
-  .srv::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--gris); }
-  .srv.ligne::before { background: var(--ok); box-shadow: 0 0 10px var(--ok); }
-  .srv.veille::before { background: var(--off); box-shadow: 0 0 10px var(--off); }
-  .srv.reco { border-color: var(--mg); box-shadow: 0 0 14px rgba(255,42,109,.35); }
+  .srv.reco { border-color: var(--rouge); box-shadow: 0 0 14px rgba(255,59,79,.45); }
   .srv .haut { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .srv .nom { font-weight: 800; font-size: .92rem; }
-  .srv .etat { font-size: .7rem; font-weight: 700; margin-top: 4px; }
-  .srv.ligne .etat { color: var(--ok); }
-  .srv.veille .etat { color: var(--off); }
-  .srv .barre { height: 5px; border-radius: 99px; background: rgba(255,255,255,.08); margin-top: 8px; overflow: hidden; }
-  .srv .barre i { display: block; height: 100%; background: linear-gradient(90deg, var(--cy), var(--mg)); border-radius: 99px; transition: width .4s; }
-  .badge { font-size: .6rem; font-weight: 800; padding: 2px 6px; border-radius: 99px; background: var(--mg); color: #fff; letter-spacing: .5px; }
-
-  label { display: block; font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--tx2); margin: 10px 0 6px; }
+  .nom { font-weight: 800; font-size: .92rem; }
+  .badge { font-size: .6rem; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: var(--rouge); }
+  .etat { font-size: .78rem; font-weight: 700; margin-top: 4px; display: block; }
+  .etat.on { color: var(--vert); }
+  .etat.off { color: var(--orange); }
+  .sousetat { font-size: .74rem; color: var(--texte2); margin-top: 2px; }
+  .barre { height: 5px; border-radius: 99px; background: rgba(255,255,255,.18); margin-top: 8px; overflow: hidden; }
+  .barre i { display: block; height: 100%; background: linear-gradient(90deg, #fff, var(--rouge)); border-radius: 99px; transition: width .5s ease; }
+  label { display: block; font-size: .72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--texte2); margin: 10px 0 6px; }
   select, input {
-    width: 100%; height: 46px; border-radius: 12px; border: 1px solid var(--bd);
-    background: rgba(0,0,0,.5); color: var(--tx); font: 600 1rem 'Segoe UI', system-ui, sans-serif; padding: 0 12px; outline: none;
+    width: 100%;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--bord);
+    background: rgba(0,0,0,.4);
+    color: var(--blanc);
+    font: 600 1rem 'Segoe UI', system-ui, sans-serif;
+    padding: 0 12px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
   }
-  select option { background: #111; }
-  select:focus, input:focus { border-color: var(--cy); box-shadow: 0 0 0 3px rgba(0,240,255,.15); }
-  .aide { font-size: .75rem; color: var(--tx2); margin: 6px 0 0; min-height: 1.1em; }
-  .aide b { color: var(--cy); }
-  details { margin-top: 10px; border-radius: 12px; background: rgba(0,0,0,.35); border: 1px solid var(--bd); padding: 8px 12px; }
-  summary { cursor: pointer; font-weight: 700; font-size: .85rem; color: var(--yl); }
-  details ul { margin: 8px 0 0; padding-left: 18px; font-size: .8rem; color: var(--tx2); }
-  details li { margin-bottom: 3px; }
-
+  select option { background: #1a0606; color: #fff; }
+  select:focus, input:focus { border-color: var(--rouge); box-shadow: 0 0 0 3px rgba(255,59,79,.25); }
+  .aide { font-size: .75rem; color: var(--texte2); margin: 6px 0 0; min-height: 1.1em; }
+  .aide b { color: var(--rouge); }
+  details { margin-top: 10px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid var(--bord); padding: 8px 12px; }
+  summary { cursor: pointer; font-weight: 700; font-size: .85rem; }
+  details ul { margin: 8px 0 0; padding-left: 18px; font-size: .8rem; color: var(--texte2); }
   .bouton {
-    width: 100%; height: 52px; margin-top: 12px; border-radius: 14px; cursor: pointer;
-    background: linear-gradient(90deg, rgba(255,42,109,.25), rgba(255,59,79,.35));
-    border: 1px solid var(--mg); color: #fff; font-weight: 900; letter-spacing: 1.5px; text-transform: uppercase; font-size: .95rem;
-    box-shadow: 0 0 20px rgba(255,42,109,.4);
+    width: 100%;
+    height: 50px;
+    margin-top: 12px;
+    border-radius: 14px;
+    cursor: pointer;
+    background: var(--rouge);
+    border: none;
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 6px 18px rgba(255,59,79,.45);
+    transition: transform .15s, opacity .2s;
   }
   .bouton:active { transform: scale(.98); }
-  .bouton:disabled { opacity: .5; cursor: wait; }
-
+  .bouton:disabled { opacity: .6; cursor: wait; }
   #resultat:empty { display: none; }
-  .code-zone { margin-top: 14px; text-align: center; }
+  .code-zone { text-align: center; margin-top: 14px; }
   .code {
-    font: 800 2.1rem Consolas, 'Courier New', monospace; letter-spacing: 7px; color: #fff;
-    padding: 14px 8px; border-radius: 14px; background: rgba(0,0,0,.6);
-    border: 1px dashed var(--cy); text-shadow: 0 0 12px rgba(0,240,255,.6); margin: 8px 0;
+    font: 800 2rem Consolas, 'Courier New', monospace;
+    letter-spacing: 6px;
+    padding: 14px 8px;
+    border-radius: 14px;
+    background: rgba(0,0,0,.45);
+    border: 1px dashed #fff;
+    margin: 8px 0;
   }
   .copier {
-    width: 100%; height: 50px; border-radius: 14px; cursor: pointer; color: #07070c;
-    background: linear-gradient(90deg, var(--cy), #7af7ff); border: none; font-weight: 900; letter-spacing: 1px; text-transform: uppercase;
-    box-shadow: 0 0 22px rgba(0,240,255,.45);
+    width: 100%;
+    height: 48px;
+    border-radius: 14px;
+    cursor: pointer;
+    background: #fff;
+    color: #7a0010;
+    border: none;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
   }
-  .etapes { font-size: .8rem; color: var(--tx2); margin: 10px 0 0; text-align: left; }
+  .etapes { font-size: .8rem; color: var(--texte2); margin-top: 10px; }
   .suivi { margin-top: 10px; font-weight: 700; font-size: .9rem; }
-  .ok { color: var(--ok); text-shadow: 0 0 8px rgba(61,255,176,.5); }
-  .erreur { color: #ff8a96; font-weight: 700; text-align: center; font-size: .9rem; }
-
+  .ok { color: var(--vert); }
+  .erreur { color: #ffb3bb; font-weight: 700; text-align: center; font-size: .88rem; }
   .liens { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .liens a {
-    text-align: center; text-decoration: none; color: var(--tx); font-weight: 700; font-size: .85rem;
-    padding: 12px; border-radius: 12px; border: 1px solid var(--bd); background: rgba(0,0,0,.35);
+    text-align: center;
+    text-decoration: none;
+    color: var(--blanc);
+    font-weight: 700;
+    font-size: .85rem;
+    padding: 12px;
+    border-radius: 14px;
+    border: 1px solid var(--bord);
+    background: var(--verre);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
   }
-  .liens a:hover { border-color: var(--cy); box-shadow: 0 0 12px rgba(0,240,255,.25); }
-  .pied { text-align: center; font-size: .7rem; color: #66667a; letter-spacing: .5px; }
-
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  .liens a:hover { border-color: var(--rouge); }
+  .pied { text-align: center; font-size: .7rem; color: rgba(255,255,255,.7); padding-top: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
 <main>
-  <div class="carte">
-    <div class="titre">⚡ MELIODAS MD 🩸</div>
-    <div class="sous-titre">CONNEXION WHATSAPP</div>
+  <div class="carte entete">
+    <div class="marque">⚡ MELIODAS MD 🩸</div>
+    <div class="noel">Joyeux Noël 🎄</div>
+    <div class="sous">Connexion WhatsApp</div>
   </div>
 
   <div class="carte stats">
-    <div class="stat"><div class="v" id="nbServeurs">…</div><div class="l">🖥️ Serveurs</div></div>
-    <div class="stat"><div class="v" id="nbComptes">…</div><div class="l">👥 Comptes</div></div>
-    <div class="stat reco"><div class="v" id="reco">…</div><div class="l">🛰️ Recommandé</div></div>
+    <div class="stat"><div class="v" id="nbServeurs">…</div><div class="l">Serveurs</div></div>
+    <div class="stat"><div class="v" id="nbComptes">…</div><div class="l">Comptes</div></div>
+    <div class="stat reco"><div class="v" id="reco">…</div><div class="l">Recommandé</div></div>
   </div>
 
   <div class="carte">
@@ -147,7 +178,6 @@
       <summary>📜 Conditions</summary>
       <ul>
         <li>Le bot répond aux commandes depuis ton compte WhatsApp.</li>
-        <li>Ton compte est abonné à la chaîne MELIODAS.</li>
         <li>WhatsApp peut restreindre les bots non officiels : tu en assumes le risque.</li>
         <li>Déconnexion à tout moment : Appareils connectés, ou .logout.</li>
       </ul>
@@ -165,26 +195,27 @@
 </main>
 
 <script>
-  // Serveurs WhatsApp. Une ligne par serveur.
   const SERVEURS = [
     { nom: 'Serveur 1', url: 'https://meliodasbot.hostless.app' },
-    { nom: 'Serveur 2', url: 'https://melioda-bot-yesn.onrender.com' },
-    { nom: 'Serveur 3', url: 'https://melioda-bot-asc5.onrender.com' },
-    { nom: 'Serveur 4', url: 'https://melioda-bot-4kq7.onrender.com' },
-    { nom: 'Serveur 5', url: 'https://melioda-bot-4p7i.onrender.com' },
+    { nom: 'Serveur 2', url: 'https://melioda-bot.onrender.com' },
+    { nom: 'Serveur 3', url: 'https://melioda-bot-1.onrender.com' },
+    { nom: 'Serveur 4', url: 'https://melioda-bot-2.onrender.com' },
+    { nom: 'Serveur 5', url: 'https://melioda-bot-3.onrender.com' },
   ]
-  const CAPACITE = 5
 
-  const grille = document.getElementById('grille')
-  const choix = document.getElementById('serveur')
-  const numero = document.getElementById('numero')
-  const aide = document.getElementById('aide')
-  const bouton = document.getElementById('envoyer')
-  const resultat = document.getElementById('resultat')
+  const $ = (id) => document.getElementById(id)
+  const grille = $('grille')
+  const choix = $('serveur')
+  const numero = $('numero')
+  const aide = $('aide')
+  const bouton = $('envoyer')
+  const resultat = $('resultat')
   let infos = []
   let minuteur = null
 
-  // Un serveur gratuit endormi peut mettre une minute à se réveiller : on attend, et on réessaie.
+  const dispo = (s) => s.etat === 'ligne' && s.connectes < s.max
+  const pleine = (s) => s.etat === 'ligne' && s.connectes >= s.max
+
   async function ping(url, ms) {
     const c = new AbortController()
     const t = setTimeout(() => c.abort(), ms)
@@ -201,17 +232,17 @@
   async function verifier(s) {
     let ok = await ping(s.url, 12000)
     if (!ok) ok = await ping(s.url, 25000)
-    if (!ok) return { ...s, etat: 'veille', connectes: 0 }
+    if (!ok) return { ...s, etat: 'veille', connectes: 0, max: 0 }
     try {
       const st = await (await fetch(s.url + '/api/stats', { cache: 'no-store' })).json()
-      return { ...s, etat: 'ligne', connectes: st.connectes }
+      return { ...s, etat: 'ligne', connectes: st.connectes, max: st.max || 3 }
     } catch {
-      return { ...s, etat: 'veille', connectes: 0 }
+      return { ...s, etat: 'veille', connectes: 0, max: 0 }
     }
   }
 
   function recommande() {
-    return infos.filter((s) => s.etat === 'ligne').sort((a, b) => a.connectes - b.connectes)[0] || null
+    return infos.filter(dispo).sort((a, b) => a.connectes / a.max - b.connectes / b.max)[0] || null
   }
 
   function afficher() {
@@ -219,29 +250,37 @@
     const enLigne = infos.filter((s) => s.etat === 'ligne')
     const total = enLigne.reduce((n, s) => n + s.connectes, 0)
 
-    document.getElementById('nbServeurs').textContent = enLigne.length + '/' + infos.length
-    document.getElementById('nbComptes').textContent = total
-    document.getElementById('reco').textContent = reco ? reco.nom : 'Aucun'
+    $('nbServeurs').textContent = enLigne.length + '/' + infos.length
+    $('nbComptes').textContent = total
+    $('reco').textContent = reco ? reco.nom : 'Aucun'
 
     grille.innerHTML = infos.map((s) => {
       const estReco = reco && s.url === reco.url
-      const libelle = s.etat === 'ligne' ? '● En ligne' : '💤 En veille'
-      const pct = Math.min(100, Math.round((s.connectes / CAPACITE) * 100))
+      const ligne = s.etat === 'ligne'
+      const pct = ligne && s.max ? Math.min(100, Math.round((s.connectes / s.max) * 100)) : 0
+      let etat
+      if (!ligne) etat = '<span class="etat off">💤 En veille</span>'
+      else if (pleine(s)) etat = '<span class="etat off">🔒 Complet</span>'
+      else etat = '<span class="etat on">● En ligne</span>'
+      const detail = ligne ? `${s.connectes}/${s.max} comptes` : 'réveil auto'
       return `
-        <div class="srv ${s.etat} ${estReco ? 'reco' : ''}">
+        <div class="srv ${estReco ? 'reco' : ''}">
           <div class="haut">
             <span class="nom">🖥️ ${s.nom}</span>
             ${estReco ? '<span class="badge">TOP</span>' : ''}
           </div>
-          <div class="etat">${libelle}</div>
-          <div class="etat" style="color:var(--tx2)">${s.etat === 'ligne' ? s.connectes + ' comptes' : 'réveil auto'}</div>
-          <div class="barre"><i style="width:${s.etat === 'ligne' ? pct : 0}%"></i></div>
+          ${etat}
+          <div class="sousetat">${detail}</div>
+          <div class="barre"><i style="width:${pct}%"></i></div>
         </div>`
     }).join('')
 
     const sel = choix.value
     choix.innerHTML = '<option value="auto">🤖 Automatique (le plus libre)</option>' +
-      infos.map((s, i) => `<option value="${i}">${s.etat === 'ligne' ? '🟢' : '💤'} ${s.nom} · ${s.etat === 'ligne' ? s.connectes + ' comptes' : 'en veille'}</option>`).join('')
+      infos.map((s, i) => {
+        const txt = s.etat === 'ligne' ? (pleine(s) ? 'complet' : `${s.connectes}/${s.max}`) : 'en veille'
+        return `<option value="${i}" ${dispo(s) ? '' : 'disabled'}>${s.nom} · ${txt}</option>`
+      }).join('')
     if (sel) choix.value = sel
   }
 
@@ -251,8 +290,9 @@
   }
 
   function serveurChoisi() {
-    if (choix.value === 'auto') return recommande() || infos[0]
-    return infos[Number(choix.value)] || null
+    if (choix.value === 'auto') return recommande()
+    const s = infos[Number(choix.value)]
+    return s && dispo(s) ? s : null
   }
 
   function chiffres() {
@@ -263,22 +303,22 @@
 
   numero.addEventListener('input', () => {
     const d = chiffres()
-    aide.innerHTML = d.length > 3 ? `Numéro envoyé : <b>+${d}</b>` : 'Numéro complet, avec l\'indicatif du pays.'
+    aide.innerHTML = d.length > 3 ? `Numéro envoyé : <b>+${d}</b>` : "Numéro complet, avec l'indicatif du pays."
   })
 
   function afficherCode(brut) {
     const joli = brut.length === 8 ? brut.slice(0, 4) + '-' + brut.slice(4) : brut
     resultat.innerHTML = `
       <div class="code-zone">
-        <div class="etiquette" style="font-size:.7rem;letter-spacing:2px;color:var(--tx2)">TON CODE</div>
+        <div class="sous">Ton code</div>
         <div class="code">${joli}</div>
         <button class="copier" id="copier">📋 Copier le code</button>
-        <div class="etapes">
-          WhatsApp → <b>Appareils connectés</b> → <b>Connecter un appareil</b> → <b>Se connecter avec un numéro de téléphone</b>, puis colle ce code.
-        </div>
-        <p class="suivi" id="suivi">⏳ En attente de ta connexion…</p>
-      </div>`
-    document.getElementById('copier').addEventListener('click', async (e) => {
+      </div>
+      <div class="etapes">
+        WhatsApp → <b>Appareils connectés</b> → <b>Connecter un appareil</b> → <b>Se connecter avec un numéro de téléphone</b>, puis colle ce code.
+      </div>
+      <p class="suivi" id="suivi">⏳ En attente de ta connexion…</p>`
+    $('copier').addEventListener('click', async (e) => {
       try {
         await navigator.clipboard.writeText(brut)
         e.target.textContent = '✅ Code copié'
@@ -294,12 +334,12 @@
     resultat.innerHTML = ''
     const n = chiffres()
     if (n.length < 8 || n.length > 15) {
-      resultat.innerHTML = '<p class="erreur">⚠️ Le numéro doit contenir entre 8 et 15 chiffres, indicatif compris.</p>'
+      resultat.innerHTML = '<p class="erreur">Le numéro doit contenir entre 8 et 15 chiffres, indicatif compris.</p>'
       return
     }
     const s = serveurChoisi()
     if (!s) {
-      resultat.innerHTML = '<p class="erreur">⚠️ Aucun serveur disponible. Réessaie dans quelques minutes.</p>'
+      resultat.innerHTML = '<p class="erreur">Aucun serveur disponible pour le moment. Réessaie dans quelques minutes.</p>'
       return
     }
     bouton.disabled = true
@@ -320,7 +360,7 @@
           const r = await (await fetch(s.url + '/api/statut/' + n, { cache: 'no-store' })).json()
           if (r.connecte) {
             clearInterval(minuteur)
-            document.getElementById('suivi').innerHTML = '<span class="ok">✅ Connecté sur ' + s.nom + ' · envoie .menu</span>'
+            $('suivi').innerHTML = '<span class="ok">✅ Connecté sur ' + s.nom + ' · envoie .menu</span>'
           }
         } catch {}
         if (essais > 100) clearInterval(minuteur)
