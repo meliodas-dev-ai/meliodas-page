@@ -178,9 +178,13 @@ async function majStatut() {
     const st = await r.json();
     $("nbComptes").textContent = Math.max(0, Number(st.connectes) || 0);
     $("statut").classList.remove("hors");
-  } catch {
+  } catch (e) {
+    // DIAG_STATUT
     $("nbComptes").textContent = "—";
     $("statut").classList.add("hors");
+    let p = document.getElementById("diag");
+    if (!p) { p = document.createElement("p"); p.id = "diag"; p.style.cssText = "font-size:.75rem;color:#ffb3bb;margin-top:8px"; $("statut").appendChild(p); }
+    p.textContent = "Diagnostic : " + (e && e.message ? e.message : e);
   } finally {
     clearTimeout(t);
   }
