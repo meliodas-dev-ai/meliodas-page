@@ -108,13 +108,17 @@ details .fin { margin-top:10px; font-size:.78rem; color:#ffbd59; }
 .pied { text-align:center; font-size:.7rem; color:#8f8a98; padding-top:6px; }
 
 @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+  .ico { width:1.1em; height:1.1em; vertical-align:-0.2em; margin-right:6px; display:inline-block; color:var(--rr); }
+  .statut .ico { color:var(--vert); }
+  .statut .vivant .ico { color:var(--vert); }
+  summary .ico { color:#ffbd59; }
 </style>
 </head>
 <body>
 <div class="fond" aria-hidden="true"></div>
 <main>
   <header class="verre entete apparition">
-    <div class="marque">⚡ MELIODAS MD 🩸</div>
+    <div class="marque"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg> MELIODAS MD <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7s-6 6.3-6 10.3a6 6 0 0 0 12 0c0-4-6-10.3-6-10.3z"/></svg></div>
     <div class="sous">Connexion WhatsApp</div>
   </header>
 
@@ -129,17 +133,17 @@ details .fin { margin-top:10px; font-size:.78rem; color:#ffbd59; }
   </section>
 
   <section class="verre apparition">
-    <h2>🔐 Connecter ton compte</h2>
-    <label for="numero">📱 Numéro WhatsApp</label>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Connecter ton compte</h2>
+    <label for="numero"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg> Numéro WhatsApp</label>
     <input id="numero" type="tel" inputmode="tel" placeholder="+243 000 000 000" autocomplete="tel">
     <p class="aide" id="aide">Numéro complet, avec l'indicatif du pays.</p>
-    <button id="envoyer" class="bouton" type="button">🔑 Générer mon code</button>
+    <button id="envoyer" class="bouton" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg> Générer mon code</button>
     <div id="resultat" aria-live="polite"></div>
   </section>
 
   <section class="verre apparition">
     <details>
-      <summary>📖 Comment connecter ton compte</summary>
+      <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg> Comment connecter ton compte</summary>
       <ol>
         <li>Saisis ton numéro complet, avec l'indicatif du pays.</li>
         <li>Clique sur <b>Générer mon code</b>.</li>
@@ -153,8 +157,8 @@ details .fin { margin-top:10px; font-size:.78rem; color:#ffbd59; }
   </section>
 
   <div class="liens">
-    <a href="https://whatsapp.com/channel/0029Vb7EemV9cDDh7Uhr2i2b" target="_blank" rel="noopener noreferrer">📢 Chaîne</a>
-    <a href="https://t.me/MeliodasCodeBot" target="_blank" rel="noopener noreferrer">✈️ Bot Telegram</a>
+    <a href="https://whatsapp.com/channel/0029Vb7EemV9cDDh7Uhr2i2b" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l5 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6"/></svg> Chaîne</a>
+    <a href="https://t.me/MeliodasCodeBot" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg> Bot Telegram</a>
   </div>
   <div class="pied">MELIODAS MD · Service indépendant · non affilié à WhatsApp</div>
 </main>
@@ -198,13 +202,13 @@ function afficherCode(brut) {
   resultat.innerHTML = `
     <div class="code-zone">
       <div class="code">${joli}</div>
-      <button class="copier" id="copier" type="button">📋 Copier le code</button>
+      <button class="copier" id="copier" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copier le code</button>
     </div>
-    <p class="suivi" id="suivi">⏳ En attente de ta connexion…</p>`;
+    <p class="suivi" id="suivi">En attente de ta connexion…</p>`;
   $("copier").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(brut); e.currentTarget.textContent = "✅ Code copié"; }
+    try { await navigator.clipboard.writeText(brut); e.currentTarget.textContent = "<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Code copié"; }
     catch { e.currentTarget.textContent = "Sélectionne le code pour le copier"; }
-    setTimeout(() => { const b = $("copier"); if (b) b.textContent = "📋 Copier le code"; }, 2500);
+    setTimeout(() => { const b = $("copier"); if (b) b.textContent = "<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copier le code"; }, 2500);
   });
 }
 
@@ -217,7 +221,7 @@ bouton.addEventListener("click", async () => {
     return;
   }
   bouton.disabled = true;
-  bouton.textContent = "⏳ Génération en cours…";
+  bouton.textContent = "Génération en cours…";
   try {
     const rep = await fetch(SERVEUR + "/api/code", {
       method: "POST",
@@ -235,17 +239,17 @@ bouton.addEventListener("click", async () => {
         const r = await (await fetch(SERVEUR + "/api/statut/" + encodeURIComponent(n), { cache: "no-store" })).json();
         if (r.connecte) {
           clearInterval(minuteur);
-          $("suivi").innerHTML = '<span class="ok">✅ Connecté · envoie .menu</span>';
+          $("suivi").innerHTML = '<span class="ok"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Connecté · envoie .menu</span>';
           majStatut();
         }
       } catch {}
       if (essais > 100) clearInterval(minuteur);
     }, 3000);
   } catch (e) {
-    resultat.innerHTML = `<p class="erreur">⚠️ ${e.message}</p>`;
+    resultat.innerHTML = `<p class="erreur"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> ${e.message}</p>`;
   }
   bouton.disabled = false;
-  bouton.textContent = "🔑 Générer mon code";
+  bouton.textContent = "<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg> Générer mon code";
 });
 
 majStatut();
