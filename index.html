@@ -210,9 +210,9 @@ function afficherCode(brut) {
     </div>
     <p class="suivi" id="suivi">En attente de ta connexion…</p>`;
   $("copier").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(brut); e.currentTarget.textContent = "<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Code copié"; }
+    try { await navigator.clipboard.writeText(brut); e.currentTarget.textContent = "Code copié"; }
     catch { e.currentTarget.textContent = "Sélectionne le code pour le copier"; }
-    setTimeout(() => { const b = $("copier"); if (b) b.textContent = "<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> Copier le code"; }, 2500);
+    setTimeout(() => { const b = $("copier"); if (b) b.textContent = "Copier le code"; }, 2500);
   });
 }
 
@@ -253,7 +253,7 @@ bouton.addEventListener("click", async () => {
     resultat.innerHTML = `<p class="erreur"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg> ${e.message}</p>`;
   }
   bouton.disabled = false;
-  bouton.textContent = "<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg> Générer mon code";
+  bouton.textContent = "Générer mon code";
 });
 
 majStatut();
